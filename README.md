@@ -1,6 +1,6 @@
-# SaveSnap
+# LinkVault
 
-SaveSnap is a simple Chrome extension that helps you save links or notes locally in your browser. It is a lightweight alternative to bookmarking with a quick popup interface for adding and managing saved items.
+LinkVault is a simple Chrome extension that helps you save links or notes locally in your browser. It is a lightweight alternative to bookmarking with a quick popup interface for adding and managing saved items.
 
 ## Features
 
