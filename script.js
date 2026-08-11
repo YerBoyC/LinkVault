@@ -1,27 +1,36 @@
+// Store the list of saved links in memory
 let myLeads = []
+
+// Get references to the input, buttons, and list container
 const inputEl = document.getElementById("input-el")
 const inputBtn = document.getElementById("input-btn")
-const ulEl = document.getElementById("ul-el")
+const unorderedListEl = document.getElementById("ul-el")
 const deleteBtn = document.getElementById("delete-btn")
-const leadsFromLocalStorage = JSON.parse( localStorage.getItem("myLeads") )
 const tabBtn = document.getElementById("tab-btn")
 
+// Load any previously saved links from browser local storage
+const leadsFromLocalStorage = JSON.parse(localStorage.getItem("myLeads"))
+
+// If saved links exist, use them and render them on the page
 if (leadsFromLocalStorage) {
     myLeads = leadsFromLocalStorage
     render(myLeads)
 }
 
+// Placeholder tab data for future functionality
 const tabs = [
-    {url: "add url here in JS file"}
+    { url: "add url here in JS file" }
 ]
 
-tabBtn.addEventListener("click", function(){
-    // Save the url instead of logging it out
+// Save the current tab URL when the button is clicked. NOT IN BROWSER
+tabBtn.addEventListener("click", function () {
     console.log(tabs[0].url)
 })
 
+// Render the saved links into the list on the popup
 function render(leads) {
     let listItems = ""
+
     for (let i = 0; i < leads.length; i++) {
         listItems += `
             <li>
@@ -31,18 +40,21 @@ function render(leads) {
             </li>
         `
     }
-    ulEl.innerHTML = listItems
+
+    unorderedListEl.innerHTML = listItems
 }
 
-deleteBtn.addEventListener("dblclick", function() {
+// Clear all saved links when the delete button is double-clicked
+deleteBtn.addEventListener("dblclick", function () {
     localStorage.clear()
     myLeads = []
     render(myLeads)
 })
 
-inputBtn.addEventListener("click", function() {
+// Save a new input value whenever the save button is clicked
+inputBtn.addEventListener("click", function () {
     myLeads.push(inputEl.value)
     inputEl.value = ""
-    localStorage.setItem("myLeads", JSON.stringify(myLeads) )
+    localStorage.setItem("myLeads", JSON.stringify(myLeads))
     render(myLeads)
 })

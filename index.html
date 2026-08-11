@@ -1,14 +1,28 @@
+<!DOCTYPE html>
 <html>
     <head>
-        <link rel="stylesheet" href="index.css">
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="styles.css" />
     </head>
     <body>
-        <input type="text" id="input-el">
-        <button id="input-btn">SAVE INPUT</button>
-        <button id="tab-btn">SAVE TAB</button>
-        <button id="delete-btn">DELETE ALL</button>
-        <ul id="ul-el">
-        </ul>
-        <script src="index.js"></script>
+        <div class="app-shell">
+            <div class="header">
+                <h1>Save Links</h1>
+                <p>Keep your favorite pages handy.</p>
+            </div>
+
+            <input type="text" id="input-el" placeholder="Enter a link or note" />
+
+            <div class="button-row">
+                <button id="input-btn">Save input</button>
+                <button id="tab-btn">Save tab</button>
+            </div>
+
+            <button id="delete-btn">Delete all</button>
+            <ul id="ul-el"></ul>
+        </div>
+
+        <script src="script.js"></script>
     </body>
 </html>
