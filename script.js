@@ -25,6 +25,7 @@ function renderLeads(){
             <li>
                 <a target'_blank' href='${myLeads[i]}'>
                     ${myLeads[i]}
+                </a>
             </li>`
     }
     unorderedListEl.innerHTML = listItems
